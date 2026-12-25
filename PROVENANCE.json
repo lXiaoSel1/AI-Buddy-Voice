@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hostRepository": "https://github.com/lXiaoSel1/AI-Buddy",
-  "hostBaseline": "7c3e159e0da07dfecadc3aa01613f81adc036dc0",
+  "hostBaseline": "1dfee0cbdffd03de61f720183730efa9b1e6bdb0",
   "sdk": [
     {
       "path": "scripts/package-plugin.mjs",
@@ -44,5 +44,7 @@
   "modelWeightsIncluded": false,
   "resourceArchivesIncluded": false,
   "presetReferencesIncluded": true,
-  "presetSources": "presets/sources.json"
+  "presetSources": "presets/sources.json",
+  "testedHost": "7c3e159e0da07dfecadc3aa01613f81adc036dc0",
+  "sdkSource": "https://github.com/lXiaoSel1/AI-Buddy-Voice/tree/49a4abce9ca20fc2e3dd91c265fbabafdef1da16"
 }

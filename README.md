@@ -132,6 +132,8 @@ Breeze 保留原来的 BF16 权重，优化显存分配和重开速度。GPT-SoV
 
 新版 GPT 的上游压缩包来自 Hugging Face，词典来自 NLTK。首次启动另外展开约 3.02 GB 的已核验文件。上表只统计清单里的组件，下载缓存、模型工作区和旧版文件另占磁盘。首次安装建议给 GPT 预留 13 GB，给 Breeze 预留 26 GB。请保留旧版组件直至确认升级正常。
 
+如果 GPT 提示组件目录异常，请先关闭语音、校验组件并重试。若仍有同样提示，完全退出 AI 酱，在资料目录的 `voice/components/cache/gpt` 下找本版清单对应的 `rt-8a61fbc3dadd9fce` 文件夹。只把该文件夹改名留作备份，再启动语音从已校验的压缩包重建。保留模型、原始压缩包与其他版本的缓存。不确定位置时请先联系维护者。
+
 ## 数据与隐私
 
 - 本机配音和语音识别都在这台电脑上完成，录音输入的声音不会发给语音云服务；发出识别出的文字时，和普通消息一样走这位角色的聊天连接。
@@ -161,7 +163,7 @@ node scripts/build.mjs --out=../voice-artifacts
 
 输出目录必须是全新的，并且在源码仓库之外。构建生成三个插件 ZIP、对应的 `release-entry.json`，以及记录摘要、大小和源码信息的 `packages.json`。`release.json` 固定版本和 `publishedAt`，ZIP 内容按确定的顺序写入；相同的源码字节加上固定的 Node 版本，可以重复构建出相同的包。Git checkout 会记录提交和 tree；从不含 `.git` 的源码归档构建时，这两个字段为 null。
 
-构建工具 `scripts/package-plugin.mjs` 和两个纯 Node SDK 文件 `src/plugin-archive.mjs`、`src/plugin-manifest.mjs` 直接复用自 AI Buddy 集成基线，来源和摘要见 [PROVENANCE.json](PROVENANCE.json)。构建会检查下载覆盖、清单绑定、包内容哈希和私密绝对路径；不会下载模型、启动 worker、调用云 API、签名或发布。正式的签名目录、公开资源可达性和安装后的模型、音频验收由发行流程另行记录。
+构建工具 `scripts/package-plugin.mjs` 和两个纯 Node SDK 文件 `src/plugin-archive.mjs`、`src/plugin-manifest.mjs` 沿用 AI-Buddy-Voice 1.0.3 的构建版本，另在 AI 酱 2.1.1 上验收，来源和摘要见 [PROVENANCE.json](PROVENANCE.json)。构建会检查下载覆盖、清单绑定、包内容哈希和私密绝对路径；不会下载模型、启动 worker、调用云 API、签名或发布。正式的签名目录、公开资源可达性和安装后的模型、音频验收由发行流程另行记录。
 
 ## 来源和许可
 
@@ -224,6 +226,8 @@ Set "Where voices are made" to **MiniMax cloud** and add a configuration: name, 
 
 A fresh install including the shared components downloads about **11.18 GB** for Breeze or **3.87 GB** for GPT-SoVITS. Verify existing 1.0.3 Breeze and shared assets to reuse them. On first launch Breeze compiles about 31 MB of startup data from verified sources. GPT unpacks about 3.02 GB of selected, verified runtime files from the upstream archives. Allow room for retained downloads, work files and any old versions. We suggest 26 GB free for Breeze, 13 GB for GPT, in addition to any old files.
 
+If the GPT runtime reports an invalid component directory, stop voice, verify the components and retry. If this persists, quit AI Buddy and locate this manifest's `rt-8a61fbc3dadd9fce` directory under `voice/components/cache/gpt` in the data directory. Rename only that folder as a backup. Start voice to rebuild it from the verified archives. Keep the models, archives and other versions intact. Ask for support if the location is unclear.
+
 ### Data and privacy
 
 Local voice and speech recognition run on this computer, and voice input audio is not sent to a voice cloud service; text you send from it goes through the character's chat connection like any message. Imported references are stored under `voice/profiles/` and used only for their character. With MiniMax cloud voice, the text to be read is sent to MiniMax; references are uploaded only when you explicitly agree to cloud cloning (for one character or in bulk), with verification text when the API requires it, which may cost money. Components are downloaded from a pinned inventory and checked against their sizes and SHA-256. Only the approved character presets are bundled, with no users' personal recordings or accounts. Full cloud references also stay local; installing the plugin neither uploads audio nor creates a MiniMax voice.
@@ -242,7 +246,7 @@ With Node **24.21.0**, build from this checkout (no host checkout, npm installat
 node scripts/build.mjs --out=../voice-artifacts
 ```
 
-Use a fresh output directory outside the repository. The build produces three plugin ZIPs, their `release-entry.json` files and `packages.json` with hashes, sizes and source information. `release.json` fixes the version and `publishedAt`, and ZIP entries are deterministic, so identical source bytes with the pinned Node version reproduce the archives. Git checkouts record the commit and tree; source archives without `.git` record null. The package tool and its two pure-Node SDK files come from the AI Buddy integration baseline; [PROVENANCE.json](PROVENANCE.json) records their source and hashes. Building checks download coverage, inventory binding, archive hashes and private absolute paths; it does not download models, start workers, call cloud APIs, sign or publish.
+Use a fresh output directory outside the repository. The build produces three plugin ZIPs, their `release-entry.json` files and `packages.json` with hashes, sizes and source information. `release.json` fixes the version and `publishedAt`, and ZIP entries are deterministic, so identical source bytes with the pinned Node version reproduce the archives. Git checkouts record the commit and tree; source archives without `.git` record null. The package tool and its two pure-Node SDK files are unchanged from AI-Buddy-Voice 1.0.3, with separate host verification on AI Buddy 2.1.1; [PROVENANCE.json](PROVENANCE.json) records their source and hashes. Building checks download coverage, inventory binding, archive hashes and private absolute paths; it does not download models, start workers, call cloud APIs, sign or publish.
 
 ### Sources and licenses
 
