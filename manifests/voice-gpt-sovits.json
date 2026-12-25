@@ -3,7 +3,7 @@
     "onCommand:voice.gpt-sovits"
   ],
   "apiRange": "^1.0.0",
-  "appRange": ">=2.0.13",
+  "appRange": ">=2.1.1",
   "arch": "x64",
   "author": "lXiaoSel1",
   "capabilities": [
@@ -11,9 +11,9 @@
   ],
   "category": "voice",
   "dependencies": {
-    "ai-buddy.voice-shared-runtime": "1.0.3"
+    "ai-buddy.voice-shared-runtime": "1.0.7"
   },
-  "description": "选择本地 GPT-SoVITS V5 Turbo 或 MiniMax 云配音。共用本地流式识别、录音、轮流 Live 和播放。",
+  "description": "GPT-SoVITS V5 Turbo，Vulkan 加速、FP16 和多角色参考缓存。首次使用需下载新版组件。",
   "entry": "entry.mjs",
   "id": "ai-buddy.voice-gpt-sovits",
   "kind": "plugin",
@@ -21,7 +21,7 @@
   "name": "GPT-SoVITS 语音",
   "platform": "win32",
   "schemaVersion": 1,
-  "version": "1.0.3",
+  "version": "1.0.7",
   "dataSchemaVersion": 1,
   "compatibleDataVersions": [
     1

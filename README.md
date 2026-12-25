@@ -2,9 +2,9 @@
 
 <p align="center">
   <a href="https://github.com/lXiaoSel1/AI-Buddy-Voice/releases"><img src="https://img.shields.io/github/v/release/lXiaoSel1/AI-Buddy-Voice?label=%E7%89%88%E6%9C%AC" alt="版本"></a>
-  <img src="https://img.shields.io/badge/%E9%9C%80%E8%A6%81-AI%20%E9%85%B1%202.0.14-ff8fab" alt="需要 AI 酱 2.0.14">
+  <img src="https://img.shields.io/badge/%E9%9C%80%E8%A6%81-AI%20%E9%85%B1%202.1.1-ff8fab" alt="需要 AI 酱 2.1.1">
   <img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%2F11%20x64-8a2be2" alt="平台：Windows 10/11 x64">
-  <img src="https://img.shields.io/badge/%E6%9C%AC%E6%9C%BA%E9%85%8D%E9%9F%B3-NVIDIA%20%E6%98%BE%E5%8D%A1-76b900" alt="本机配音：NVIDIA 显卡">
+  <img src="https://img.shields.io/badge/GPU-CUDA%20%2F%20Vulkan-76b900" alt="本机配音可选 CUDA 或 Vulkan">
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-Apache--2.0%20%2B%20Commons%20Clause-e05d44" alt="许可：Apache-2.0 + Commons Clause"></a>
 </p>
 
@@ -12,7 +12,9 @@
 
 [AI 酱本体](https://github.com/lXiaoSel1/AI-Buddy) · [B站陪伴](https://github.com/lXiaoSel1/AI-Buddy-Bilibili) · [QQ连接](https://github.com/lXiaoSel1/AI-Buddy-QQ) · [一起玩牌](https://github.com/lXiaoSel1/AI-Buddy-Card-Games) · **语音**（本仓库）
 
-**当前版本：1.0.3** · 需要 [AI 酱](https://github.com/lXiaoSel1/AI-Buddy) 2.0.14 或更新。这是 AI 酱的官方插件，在 AI 酱的 **扩展中心** 里安装，不用单独下载。之前装过旧版的话，升级到 AI 酱 2.0.14 后可以继续用兼容的旧版，也可以在 **扩展中心 → 更新与维护** 里更新到 1.0.3。AI 酱 2.0.14 支持语音接口大版本 1，不再逐个列举补丁号；1.x 插件仍需满足 `appRange` 的最低本体要求，并通过接口、同版本共用组件等兼容与信任检查。2.0.13 已经撤回，在它上面 1.0.3 装好也启用不了。
+**当前版本 1.0.7** 需要 [AI 酱](https://github.com/lXiaoSel1/AI-Buddy) 2.1.1 或更新。在 **扩展中心 → 更新与维护** 里更新，或在 **发现** 里安装。两个引擎都装过时请按同一个更新计划升级，共用运行包会一起更新。
+
+Breeze 保留原来的 BF16 权重，优化显存分配和重开速度。GPT-SoVITS 改为本机 GSV.CPP 0.1.3、V5 Turbo 和 FP16 自回归模型，第一次使用新版需要下载新组件。两种引擎都可按角色缓存参考音频。群聊中，语音按发言角色切换，点停止朗读可跳过当前一句。
 
 让 AI 酱里的角色开口说话。她的回复会用她自己的声音读出来，文字跟着播放进度出现；你也可以开 Live 和她轮流说话，或者录一段话转成文字、改好再发。本仓库是两个语音插件 **Breeze 语音** 和 **GPT-SoVITS 语音** 的源码，它们共用一个内部组件。
 
@@ -34,8 +36,8 @@
 | | Breeze 语音 | GPT-SoVITS 语音 |
 |---|---|---|
 | 语气 | 能跟着情绪变语气 | 只有平静的语气 |
-| 显卡 | NVIDIA（CUDA），启动时至少 9.5 GiB 空闲显存 | NVIDIA（CUDA），启动时至少 4 GiB 空闲显存 |
-| 第一次准备时下载（含共用的语音识别，十进制 GB） | 约 11.18 GB | 约 6.92 GB |
+| 显卡 | NVIDIA CUDA，整卡可用显存可核实时至少 7.25 GiB，否则至少 9.5 GiB | 支持 Vulkan 的显卡和驱动，实测为 NVIDIA RTX 5080 |
+| 第一次准备时下载（含共用的语音识别，十进制 GB） | 约 11.18 GB | 约 3.87 GB |
 | 参考录音 | 一段平静语气、只有一个人说话的录音 | 同左，长度 3–10 秒 |
 | 用途限制 | 模型和生成的声音只限研究和非商业用途，商业用途要另外取得书面许可，见[来源和许可](#来源和许可) | 见各组件的许可说明 |
 
@@ -43,7 +45,7 @@
 
 ## 快速上手
 
-**1. 安装。** 在 AI 酱左侧栏打开 **扩展中心 → 发现**，在「Breeze 语音」或「GPT-SoVITS 语音」右边点 **安装…**。插件包（含预制参考）Breeze 约 8 MB、GPT-SoVITS 约 11 MB，安装后会自动导入对应的 11 档预制声线，已有设置保持不变。声音模型要等第一次启动时才准备。
+**1. 安装。** 在 AI 酱左侧栏打开 **扩展中心 → 发现**，在「Breeze 语音」或「GPT-SoVITS 语音」右边点 **安装…**。插件包（含预制参考）Breeze 约 8 MB、GPT-SoVITS 约 9 MB，安装后会自动导入对应的 11 档预制声线，已有设置保持不变。声音模型要等第一次启动时才准备。
 
 **2. 打开语音插件页。** 左侧栏 **插件 → 语音**。也可以在 **扩展中心 → 已安装** 里点「启动」或「打开」，或者直接在 Galgame 顶栏打开语音，插件会自动启动。
 
@@ -101,7 +103,7 @@
 
 ## MiniMax 云配音
 
-在插件页把「在哪里配音」改成 **MiniMax 云端**，按提示新增一条云配音配置：名字、模型和你自己的 MiniMax API Key。Key 加密保存在这台电脑上，保存后不再显示；保存配置不会上传任何声音。AI 酱 2.0.14 起，新增配置时可以选 **地区**（中国大陆 / 国际），两个地区的 Key 不通用，换地区要重新填 Key；云配音的联网跟随 AI 酱 **通用设置 → 网络** 里的代理（需要语音插件 1.0.3）。
+在插件页把「在哪里配音」改成 **MiniMax 云端**，按提示新增一条云配音配置：名字、模型和你自己的 MiniMax API Key。Key 加密保存在这台电脑上，保存后不再显示；保存配置不会上传任何声音。AI 酱 2.0.14 起，新增配置时可以选 **地区**（中国大陆 / 国际），两个地区的 Key 不通用，换地区要重新填 Key；云配音的联网跟随 AI 酱 **通用设置 → 网络** 里的代理（需要语音插件 1.0.3 或更新）。
 
 <img src="docs/images/voice-cloud.webp" width="760" alt="云配音：各角色的云端声音状态、在哪里配音选了 MiniMax 云端、云配音账号和克隆费用说明（演示数据）">
 
@@ -124,9 +126,11 @@
 |---|---:|---:|
 | 共用的语音识别和云配音组件 | 288,922,906 字节 | 432,623,440 字节 |
 | Breeze 引擎 | 10,892,445,259 字节 | 12,882,035,341 字节 |
-| GPT-SoVITS 引擎 | 6,628,886,611 字节 | 9,571,167,222 字节 |
+| GPT-SoVITS 引擎 | 3,582,222,237 字节 | 3,601,397,207 字节 |
 
-第一次选 Breeze 加共用组件合计约 **11.18 GB**，GPT-SoVITS 加共用组件约 **6.92 GB**（十进制 GB）。已经核对过的组件会复用；下载和解压时还需要额外的临时空间。表中的下载量包含固定的上游模型权重和 FFmpeg，不只是我们镜像的运行组件分包。组件放在 AI 酱存档目录的 `voice/components/` 下。
+含共用组件的首次下载量分别约 **11.18 GB** 和 **3.87 GB**。Breeze 与共用组件沿用 1.0.3 的原始清单，文件完好时点 **校验** 即可。Breeze 首次启动会在本机从校验过的模块生成约 31 MB 的启动缓存。启动可能比再次打开慢。
+
+新版 GPT 的上游压缩包来自 Hugging Face，词典来自 NLTK。首次启动另外展开约 3.02 GB 的已核验文件。上表只统计清单里的组件，下载缓存、模型工作区和旧版文件另占磁盘。首次安装建议给 GPT 预留 13 GB，给 Breeze 预留 26 GB。请保留旧版组件直至确认升级正常。
 
 ## 数据与隐私
 
@@ -138,14 +142,14 @@
 
 ## 已知限制
 
-- 本机配音需要 NVIDIA 显卡（CUDA）；显存不够时声音模型无法启动，可以改用 MiniMax 云配音（要用你自己的 Key，可能收费）。
-- 发布后已在全新的隔离资料里验证过从目录发现插件、安装共用组件和 Breeze 插件、完整准备共用的语音识别组件；还没在全新的实体电脑上完整试用。
-- 两套真实声音模型的加载和合成、MiniMax 计费、麦克风和长时间听感还没验收；牌桌上文字等声音的 15 秒上限，也还要按实际电脑校准。
+- 两个引擎均需兼容的显卡与驱动。未在 AMD、Intel 显卡或每种显存规格上做实测。
+- 在 Windows x64 的隔离资料中，使用公开版 2.1.1 的群聊、播放器与两套真实本机引擎验证了双角色轮读、打断、续播和返回私聊。固定测试台词由脚本提供。
+- 这轮没有开启麦克风或调用付费云配音，没有验证牌桌等候时间。
 - README 里的截图是用 AI 酱 2.0.9 的界面代码和演示数据拍的：语音状态由测试数据提供，没有加载声音模型，也没有连接 MiniMax。
 
 ## 技术说明
 
-三个插件包：`ai-buddy.voice-breeze`、`ai-buddy.voice-gpt-sovits` 和内部共用的 `ai-buddy.voice-shared-runtime`，面向 Windows x64。清单写的是 AI Buddy >= 2.0.13，但 2.0.13 认不了 1.0.3（已撤回），实际要用 2.0.14 或更新的本体。三个包版本均为 1.0.3，两个引擎都精确依赖共用组件 1.0.3。AI 酱 2.0.14 按包版本的大版本号认语音包，支持语音接口大版本 1；以后的 1.x 版本 `appRange` 只写下限、至少 2.0.14，约定见 [语音插件接口兼容约定](https://github.com/lXiaoSel1/AI-Buddy/blob/main/docs/VOICE-PLUGIN-COMPATIBILITY.md)。两个引擎都装了时，升级计划会明确列出并一起更新它们和共用组件，保留原来的启停状态和各自的用户资料。
+面向 Windows x64，两个引擎 `ai-buddy.voice-breeze`、`ai-buddy.voice-gpt-sovits` 都依赖 `ai-buddy.voice-shared-runtime` 1.0.7。三个包要求 AI Buddy >= 2.1.1，语音接口大版本 1。参考[兼容约定](https://github.com/lXiaoSel1/AI-Buddy/blob/main/docs/VOICE-PLUGIN-COMPATIBILITY.md)。
 
 ### 独立构建
 
@@ -165,11 +169,13 @@ node scripts/build.mjs --out=../voice-artifacts
 
 - **Breeze**：模型、派生材料和自行部署生成的声音受 BreezeBlue Research and Non-Commercial License v1.1 约束，只限研究和非商业用途；商业用途需要另外取得 BreezeBlue 的书面商业许可。
 - **GPT-SoVITS**：源码、预训练模型和依赖分别保留各自的条款。
-- **FFmpeg**：使用固定的 [Gyan 8.1.2 full build 上游归档](https://github.com/GyanD/codexffmpeg/releases/download/8.1.2/ffmpeg-8.1.2-full_build.zip)，归档 SHA-256 为 `b8cdefab5f50590a076c27c2b56b0294a0e6154faded28ba1ba05ebc4f801f57`。AI 酱只提取并逐文件校验清单里的 `ffmpeg.exe`、`LICENSE` 和 `README.txt`，保留供应方的说明；AI 酱的资源分包不镜像 FFmpeg。这个技术准备方式不代表额外的法律授权结论。
+- **GSV.CPP** 使用[固定的上游版本](https://huggingface.co/KakaruHayate/GSV.CPP/tree/9bee803acb002e609a20128c94b03c78ca38ad54)，保留[第三方声明](components/voice-gpt-sovits/G3-NOTICES/THIRD_PARTY_NOTICES.md)。[NLTK 数据](https://github.com/nltk/nltk_data/tree/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a)按文件固定摘要。
 
 ## English
 
-**Current version: 1.0.3** · requires [AI Buddy](https://github.com/lXiaoSel1/AI-Buddy) 2.0.14 or later. This is an official AI Buddy plugin; install it from **Extensions** inside AI Buddy, no separate download needed. After upgrading AI Buddy to 2.0.14, you can keep a compatible older plugin or update to 1.0.3 under **Extensions → Updates and maintenance**. AI Buddy 2.0.14 supports voice interface major version 1 without listing each patch version; 1.x plugins must still meet their minimum app version in `appRange` and pass compatibility and trust checks, including the interface and matching shared runtime version. 2.0.13 has been withdrawn; on it, 1.0.3 installs but cannot be enabled.
+**Version 1.0.7** requires [AI Buddy](https://github.com/lXiaoSel1/AI-Buddy) 2.1.1 or later. Use **Extensions → Updates and maintenance** or install from **Discover**. When both engines are installed, update them together with the shared runtime.
+
+Breeze retains the existing BF16 weights and optimizes memory use and repeat startup. GPT-SoVITS uses GSV.CPP 0.1.3, V5 Turbo, Vulkan and FP16 AR weights. It needs new components on first use. Both engines cache voice references per speaker. Group playback changes voices with each speaker and lets you stop the current reading.
 
 Let your AI Buddy characters talk. Her replies are read aloud in her own voice, with the text following the playback; you can also take turns talking with her in Live, or record a few sentences into text and edit them before sending. This repository holds the source of the two voice plugins, **Breeze Voice** and **GPT-SoVITS Voice**, which share one internal runtime.
 
@@ -191,8 +197,8 @@ Install one, or both. They share the same speech recognizer, and only one local 
 | | Breeze Voice | GPT-SoVITS Voice |
 |---|---|---|
 | Tone | Follows her mood | Calm only |
-| GPU | NVIDIA (CUDA), at least 9.5 GiB free memory at start | NVIDIA (CUDA), at least 4 GiB free memory at start |
-| First download (including shared recognition, decimal GB) | about 11.18 GB | about 6.92 GB |
+| GPU | NVIDIA CUDA with 7.25 GiB free when board memory can be verified, 9.5 GiB otherwise | Vulkan GPU and driver, tested on an NVIDIA RTX 5080 |
+| First download (including shared recognition, decimal GB) | about 11.18 GB | about 3.87 GB |
 | Reference recording | A calm recording with only one person speaking | Same, 3–10 seconds |
 | Use restriction | Model and generated voices for research and non-commercial use only; commercial use needs separate written permission; see [Sources and licenses](#sources-and-licenses) | See each component's notices |
 
@@ -200,7 +206,7 @@ Both can switch to **MiniMax cloud voice**, which prepares only the shared runti
 
 ### Quick start
 
-1. **Install**: in AI Buddy open **Extensions → Discover** and click **Install…** next to Breeze Voice or GPT-SoVITS Voice. Including presets, the Breeze plugin is about 8 MB and GPT-SoVITS about 11 MB. Installation imports the corresponding 11 presets and preserves existing settings; the voice model is prepared the first time it starts.
+1. **Install**: in AI Buddy open **Extensions → Discover** and click **Install…** next to Breeze Voice or GPT-SoVITS Voice. Including presets, the Breeze plugin is about 8 MB and GPT-SoVITS about 9 MB. Installation imports the corresponding 11 presets and preserves existing settings; the voice model is prepared the first time it starts.
 2. **Open the voice page**: **Plugins → Voice** in the sidebar, or **Start** / **Open** on the **Installed** tab. Turning voice on in Galgame starts it too.
 3. **Prepare parts**: the first time, parts on this PC show "Needs setup". Click **Download** to start; it shows progress and continues if you leave the page. Only the chosen engine and the shared recognizer are downloaded. From AI Buddy 2.0.12, if a plugin update keeps the same parts and their files are already on this PC, the row shows "Needs verification": click **Verify** next to **Download** instead and nothing is downloaded again. If verification finds a file missing or its content wrong, use **Download**; if it says verification was interrupted or files changed while verifying, click **Verify again**. AI Buddy 2.0.14 fixes verification failing although the files were fine; when a verification is cancelled or fails, files already checked are not checked again next time.
 4. **(Optional) Use your recording**: switch to the character in Galgame, then choose **Use my recording…**, type exactly what is said, click **Use this recording** and pick a calm WAV with only one person speaking. GPT-SoVITS needs 3–10 seconds, a requirement of the model that AI Buddy does not check on import. Use only recordings you have the right to use. From AI Buddy 2.0.12, once a character has two or more voices, a **Her voice** menu appears to the left of **Use my recording…**, so you can switch back to the preset voice or to another recording at any time. If she is speaking, that sentence stops and the next one uses the new voice.
@@ -212,11 +218,11 @@ Click **Live** right of the input box: you say a line, she answers, and it is yo
 
 ### MiniMax cloud voice
 
-Set "Where voices are made" to **MiniMax cloud** and add a configuration: name, model and your own MiniMax API key. The key is encrypted on this computer and never shown again; saving a configuration uploads no voices. From AI Buddy 2.0.14 a new configuration has a **Region** choice (Mainland China / International); keys are not shared between regions, so changing the region means entering that region's key, and cloud voice requests follow the proxy under **General settings → Network** (needs voice plugins 1.0.3). When a cloned voice has expired, its row says "This cloud voice has expired." and **Clone again…** makes a new clone after the same cost confirmation. You can change a character's cloud voice (searching the system, cloned or designed voices already in that MiniMax account), or prepare several characters at once. Bulk preparation shows a confirmation listing the characters to upload, the number of new clones and the estimated cost; no character is selected for paid cloning at first. Under MiniMax's official mainland pricing, the standard pay-as-you-go reference price is ¥9.90 per cloned voice, charged the first time it is used, and text synthesis is billed separately under MiniMax's character rules. Your MiniMax account's actual charges and terms are what count. Cancelling stops later steps only; work already submitted may still finish and be charged. A local reference does not automatically become the same cloud voice.
+Set "Where voices are made" to **MiniMax cloud** and add a configuration: name, model and your own MiniMax API key. The key is encrypted on this computer and never shown again; saving a configuration uploads no voices. From AI Buddy 2.0.14 a new configuration has a **Region** choice (Mainland China / International); keys are not shared between regions, so changing the region means entering that region's key, and cloud voice requests follow the proxy under **General settings → Network** (needs voice plugins 1.0.3 or later). When a cloned voice has expired, its row says "This cloud voice has expired." and **Clone again…** makes a new clone after the same cost confirmation. You can change a character's cloud voice (searching the system, cloned or designed voices already in that MiniMax account), or prepare several characters at once. Bulk preparation shows a confirmation listing the characters to upload, the number of new clones and the estimated cost; no character is selected for paid cloning at first. Under MiniMax's official mainland pricing, the standard pay-as-you-go reference price is ¥9.90 per cloned voice, charged the first time it is used, and text synthesis is billed separately under MiniMax's character rules. Your MiniMax account's actual charges and terms are what count. Cancelling stops later steps only; work already submitted may still finish and be charged. A local reference does not automatically become the same cloud voice.
 
 ### Downloads and disk space
 
-The plugin packages contain wrapper source, pinned inventories and the approved 11-character references documented in [PRESET-SOURCES.md](PRESET-SOURCES.md). AI Buddy prepares models, Python and other runtime components separately from `assets.json` and `downloads.json`; this repository contains no runtime archives, model weights, users' personal references or account data. The runtime totals below exclude the plugin packages themselves. Fresh Breeze plus shared components total about **11.18 GB**, GPT-SoVITS plus shared about **6.92 GB** (decimal GB; byte counts in the Chinese table above). Verified components are reused; downloading and extraction need extra temporary space. The totals include fixed upstream weights and FFmpeg. Components live under `voice/components/` in the AI Buddy data folder.
+A fresh install including the shared components downloads about **11.18 GB** for Breeze or **3.87 GB** for GPT-SoVITS. Verify existing 1.0.3 Breeze and shared assets to reuse them. On first launch Breeze compiles about 31 MB of startup data from verified sources. GPT unpacks about 3.02 GB of selected, verified runtime files from the upstream archives. Allow room for retained downloads, work files and any old versions. We suggest 26 GB free for Breeze, 13 GB for GPT, in addition to any old files.
 
 ### Data and privacy
 
@@ -224,11 +230,11 @@ Local voice and speech recognition run on this computer, and voice input audio i
 
 ### Known limitations
 
-Local voice needs an NVIDIA GPU (CUDA). After release, catalog discovery, installing the shared parts and the Breeze plugin, and fully preparing the shared speech recognition were checked in a fresh isolated profile; a full trial on a fresh physical computer is still pending. Real loading and synthesis with both voice models, MiniMax billing, microphones and long listening sessions have not been accepted, and the card table's 15-second wait for audio still needs calibrating. The screenshots were taken with the AI Buddy 2.0.9 interface code and demo data: voice states come from test data, no voice model was loaded and MiniMax was not contacted.
+Tested on Windows x64 with an RTX 5080, using the 2.1.1 host, scripted dialogue, local synthesis and the dashboard audio player. Two characters spoke in turns, playback was interrupted and resumed, and the test returned to private chat. No paid voice service, microphone or other GPU family was tested in this run. Screenshots use older demo data.
 
 ### Technical notes
 
-Three packages: `ai-buddy.voice-breeze`, `ai-buddy.voice-gpt-sovits` and the internal `ai-buddy.voice-shared-runtime`, for Windows x64. The manifests say AI Buddy >= 2.0.13, but 2.0.13 does not recognize 1.0.3 (it was withdrawn), so use 2.0.14 or later. All three packages are version 1.0.3; each engine requires shared runtime 1.0.3 exactly. AI Buddy 2.0.14 recognizes voice packages by the major version of the package version and supports voice interface major version 1; later 1.x releases declare `appRange` with a lower bound only, at least 2.0.14. See the [voice plugin interface compatibility rules](https://github.com/lXiaoSel1/AI-Buddy/blob/main/docs/VOICE-PLUGIN-COMPATIBILITY.en.md). When both engines are installed, the reviewed upgrade plan updates the installed group together and preserves enablement and independent user data.
+Both Windows x64 engines require `ai-buddy.voice-shared-runtime` 1.0.7 exactly. All three packages target AI Buddy >= 2.1.1 and voice interface major 1. See the [compatibility contract](https://github.com/lXiaoSel1/AI-Buddy/blob/main/docs/VOICE-PLUGIN-COMPATIBILITY.md).
 
 With Node **24.21.0**, build from this checkout (no host checkout, npm installation or dependencies):
 
@@ -240,4 +246,4 @@ Use a fresh output directory outside the repository. The build produces three pl
 
 ### Sources and licenses
 
-Wrapper code is under the Apache-2.0 plus Commons Clause terms in [LICENSE.md](LICENSE.md). Models and third-party components keep their own terms in the component `ASSET-NOTICES.md` files and inventories. **Breeze** model materials, derivatives and self-hosted outputs carry the BreezeBlue Research and Non-Commercial License v1.1: research and non-commercial use only; commercial use needs a separate written commercial license from BreezeBlue. **GPT-SoVITS** source, pretrained materials and dependencies keep their respective notices. **FFmpeg** comes from the fixed [Gyan 8.1.2 full-build upstream archive](https://github.com/GyanD/codexffmpeg/releases/download/8.1.2/ffmpeg-8.1.2-full_build.zip) (SHA-256 above); AI Buddy extracts and verifies only the inventoried `ffmpeg.exe`, `LICENSE` and `README.txt`, and its runtime parts do not mirror FFmpeg. This preparation path makes no separate legal authorization claim.
+Wrapper code is under the Apache-2.0 plus Commons Clause terms in [LICENSE.md](LICENSE.md). Models and third-party components keep their own terms in the component `ASSET-NOTICES.md` files and inventories. **Breeze** model materials, derivatives and self-hosted outputs carry the BreezeBlue Research and Non-Commercial License v1.1: research and non-commercial use only; commercial use needs a separate written commercial license from BreezeBlue. **GPT-SoVITS** source, pretrained materials and dependencies keep their respective notices. GPT uses the original [GSV.CPP downloads](https://huggingface.co/KakaruHayate/GSV.CPP/tree/9bee803acb002e609a20128c94b03c78ca38ad54) and [NLTK data](https://github.com/nltk/nltk_data/tree/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a). See [third-party notices](components/voice-gpt-sovits/G3-NOTICES/THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,7 @@
+# Local GPT-SoVITS runtime
+
+GSV.CPP 0.1.3 comes from [KakaruHayate/GSV.CPP](https://huggingface.co/KakaruHayate/GSV.CPP/tree/9bee803acb002e609a20128c94b03c78ca38ad54). The host downloads the original Windows 0.1.0 ZIP, cumulative 0.1.3 patch and FP16 AR weights directly from that revision. The original GSV.CPP license is preserved here as [LICENSE.txt](LICENSE.txt). See also [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the licenses shipped with the original runtime.
+
+The host fetches three [NLTK data archives](https://github.com/nltk/nltk_data/tree/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages) for the text frontend. Their terms remain those of their respective suppliers. Local synthesis uses an offline frontend. The one-click GUI, dev models, example voices and Python bytecode in the upstream ZIP are excluded from the extracted runtime. The published plugin contains an inventory of the selected members and their SHA-256 values. On first use only the listed members are materialized. Reopening validates them before launch.
+
+The separately downloaded CPython launcher archive reuses the Python 3.12.10 interpreter and standard library from the 1.0.3 GPT component. Its license is in `python/LICENSE.txt`. GSV.CPP uses its own embedded interpreter for the frontend. The main service binds only to loopback and the separate frontend accepts requests from the launched engine. Speech text and per-character audio remain on the local machine during local synthesis.

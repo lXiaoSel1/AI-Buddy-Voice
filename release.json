@@ -1,8 +1,8 @@
 {
-  "version": "1.0.3",
-  "tag": "v1.0.3",
-  "appRange": ">=2.0.13",
-  "publishedAt": "2026-11-09T17:45:33Z",
+  "version": "1.0.7",
+  "tag": "v1.0.7",
+  "appRange": ">=2.1.1",
+  "publishedAt": "2026-12-25T20:15:00Z",
   "repository": "https://github.com/lXiaoSel1/AI-Buddy-Voice",
   "packageNames": [
     "voice-shared-runtime",

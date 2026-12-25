@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hostRepository": "https://github.com/lXiaoSel1/AI-Buddy",
-  "hostBaseline": "1dfee0cbdffd03de61f720183730efa9b1e6bdb0",
+  "hostBaseline": "7c3e159e0da07dfecadc3aa01613f81adc036dc0",
   "sdk": [
     {
       "path": "scripts/package-plugin.mjs",
@@ -29,16 +29,16 @@
     },
     {
       "name": "voice-gpt-sovits",
-      "assetsSha256": "0174e12240469f16e0bfb0630f5a6337c2c63f58ba4717443968b9a32f44657d",
-      "downloadsSha256": "dbf98ab5b0619a275dd31354e0ca945f79d869b01de331f838ff23f61d1cc59a"
+      "assetsSha256": "0d10a977f2e1b6bbfe3d4d688f4eca22c37455eb8739dcd49ca4d48eaf2b9327",
+      "downloadsSha256": "204b0f86b9c5f750c1e4b52897ccebd48b97c67e7de8d7069353e670ee08a486"
     }
   ],
-  "componentInput": "voice integration inputs, version 1.0.0; worker, entry, assets and license bytes preserved",
+  "componentInput": "AI-Buddy-Voice v1.0.3, GSV.CPP 0.1.3 (9bee803acb002e609a20128c94b03c78ca38ad54), NLTK data (550b6625bcef1f2abff2ff770a5a0d272c9c6b2a)",
   "changes": [
-    "Package templates: 1.0.2, ^2.0.11, exact shared dependency 1.0.2",
-    "Added final downloads.json metadata",
-    "Asset notice release status and fixed upstream FFmpeg preparation clarified",
-    "Added approved character-voices-r04 presets: 11 profiles per engine, verbatim WAV references, GPT full cloud references, pinned sources in presets/sources.json"
+    "1.0.7 for AI Buddy >=2.1.1, exact shared dependency 1.0.7",
+    "Breeze BF16 startup and memory placement with local compilation and verified bytecode",
+    "GPT-SoVITS V5 Turbo Vulkan and per-speaker reference cache",
+    "Unchanged 11 approved voice presets per engine"
   ],
   "privateReferencesIncluded": false,
   "modelWeightsIncluded": false,

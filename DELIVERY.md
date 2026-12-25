@@ -1,4 +1,15 @@
-# Voice 1.0.2 source delivery
+# Voice 1.0.7
+
+Windows x64. AI Buddy 2.1.1 or later. Both engines require the 1.0.7 shared runtime. The source, package builder and public download metadata are self-contained in this repository.
+
+- Use Node 24.21.0 for `node scripts/check-next-release.mjs`, `node scripts/build.mjs --out=../voice-artifacts` and `node scripts/verify-packages.mjs ../voice-artifacts`. Select a fresh external output directory. Set `VOICE_PACKAGE_TEST_WORK` to an isolated external directory before running `node --test scripts/build.test.mjs`.
+- Use `py -3.12 -I -B scripts/test-voice-runtime.py` for CPU-only install and admission regressions. Rebuild the small launcher resource from a verified 1.0.3 GPT asset tree using `py -3.12 -I -B scripts/build-g3-python.py <component-root> <output-directory>` on Windows with Python 3.12.10 and zlib 1.3.1. The output must match the signed download manifest. All package and resource hashes are listed with the release.
+- No model weights or compiled module caches are checked into the source. Model components are downloaded when selected. The original Breeze and shared inventories remain unchanged. The new GPT engine requires its own component download. [G3 sources and notices](components/voice-gpt-sovits/G3-NOTICES/ORIGIN.md) give the pinned distribution and installation details.
+- The 11 preset voices per engine and their mappings are unchanged. See [PRESET-SOURCES.md](PRESET-SOURCES.md) for the approved inputs.
+- Group and private playback were checked on one Windows machine with an RTX 5080 using scripted dialogue, the local engines and the application's audio player. This does not verify other GPU families, microphone input, paid cloud speech or online chat providers.
+
+## Historical review for 1.0.2
+
 
 Source and unsigned review packages for AI-Buddy-Voice v1.0.2. Final source-commit binding, signing and publication belong to the consolidated release process.
 

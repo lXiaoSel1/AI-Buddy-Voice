@@ -3,7 +3,7 @@
     "onCommand:voice.breeze"
   ],
   "apiRange": "^1.0.0",
-  "appRange": ">=2.0.13",
+  "appRange": ">=2.1.1",
   "arch": "x64",
   "author": "lXiaoSel1",
   "capabilities": [
@@ -11,9 +11,9 @@
   ],
   "category": "voice",
   "dependencies": {
-    "ai-buddy.voice-shared-runtime": "1.0.3"
+    "ai-buddy.voice-shared-runtime": "1.0.7"
   },
-  "description": "选择本地 Breeze 或 MiniMax 云配音。共用本地流式识别、录音、轮流 Live 和播放。",
+  "description": "Breeze 2 BF16 快启版，支持多角色轮读和参考音色缓存。需兼容的 NVIDIA 显卡和充足显存。",
   "entry": "entry.mjs",
   "id": "ai-buddy.voice-breeze",
   "kind": "plugin",
@@ -21,7 +21,7 @@
   "name": "Breeze 语音",
   "platform": "win32",
   "schemaVersion": 1,
-  "version": "1.0.3",
+  "version": "1.0.7",
   "dataSchemaVersion": 1,
   "compatibleDataVersions": [
     1
