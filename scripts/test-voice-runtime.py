@@ -13,11 +13,26 @@ from zipfile import ZipFile
 components = Path(__file__).resolve().parents[1] / 'components'
 sys.path.insert(0, str(components / 'voice-shared-runtime'))
 sys.path.insert(0, str(components / 'voice-breeze'))
+sys.path.insert(0, str(components / 'voice-gpt-sovits'))
+import gpt_worker
 from worker_protocol import WorkerError
 from b0_admission import admission, MiB
 
 
 class Runtime(unittest.TestCase):
+    def test_spoken_chinese_preserves_the_first_clause(self):
+        # The Vulkan model can collapse the first syllable after a voice prompt.
+        # Leave the transcript, references and already delimited inputs untouched.
+        for text in ('要不要一起去湖边散步？', '好，我在湖边等你们。', '晚安，明天再见。'):
+            payload = gpt_worker.synthesis_payload(text, '参考声音', 'zh', 'speaker.wav')
+            self.assertEqual(payload['text'], '。' + text)
+            self.assertEqual(payload['prompt_text'], '参考声音')
+            self.assertEqual((payload['top_k'], payload['temperature']), (5, 0.8))
+        for text in ('……接着说。', '。好。', 'Hello.', '123', '「问候」'):
+            payload = gpt_worker.synthesis_payload(text, '参考声音', 'zh', 'speaker.wav')
+            self.assertEqual(payload['text'], text)
+            self.assertEqual((payload['top_k'], payload['temperature']), (15, 1.0))
+
     def setUp(self):
         temp_root = str(Path(tempfile.gettempdir()).resolve())
         if os.name == 'nt' and not temp_root.startswith('\\\\'):

@@ -8,6 +8,8 @@ Windows x64. AI Buddy 2.1.1 or later. Both engines require the 1.0.7 shared runt
 - The 11 preset voices per engine and their mappings are unchanged. See [PRESET-SOURCES.md](PRESET-SOURCES.md) for the approved inputs.
 - Group and private playback were checked on one Windows machine with an RTX 5080 using scripted dialogue, the local engines and the application's audio player. This does not verify other GPU families, microphone input, paid cloud speech or online chat providers.
 
+- A pre-release voice check reproduced lost opening words in short Mandarin lines in the synthesis output itself. The worker now inserts a sentence boundary only in the acoustic input for a Han-character opening and narrows sampling. The chat text, saved reference and subtitle content stay unchanged. Individual readings can still vary.
+
 ## Historical review for 1.0.2
 
 

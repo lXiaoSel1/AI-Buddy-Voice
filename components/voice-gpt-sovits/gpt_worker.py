@@ -225,6 +225,18 @@ def service(req):
         yield engine_port, token, refs, engine, frontend
 
 
+def synthesis_payload(text, prompt_text, prompt_lang, ref_audio_path):
+    """Give the acoustic model a boundary before a Chinese opening syllable."""
+    params = PARAMS.copy()
+    if text and '\u3400' <= text[0] <= '\u9fff':
+        # Only the synthesis input gets a boundary. Keep captions, the voice
+        # reference transcript and language selection exactly as supplied.
+        text = '。' + text
+        params.update(top_k=5, temperature=0.8)
+    return dict(params, text=text, prompt_text=prompt_text, prompt_lang=prompt_lang,
+                ref_audio_path=ref_audio_path)
+
+
 def generate(text, ref, session):
     engine_port, token, refs, engine, frontend = session
     check_running(engine, frontend)
@@ -238,7 +250,7 @@ def generate(text, ref, session):
             raise WorkerError("VOICE_REFERENCE_INVALID", "参考音频无效或已变更")
         wav.write(audio)
         wav.close()
-        payload = dict(PARAMS, text=text, prompt_text=ref[1], prompt_lang=ref[2], ref_audio_path=wav.name)
+        payload = synthesis_payload(text, ref[1], ref[2], wav.name)
         with request(engine_port, "/tts", token, payload, timeout=115) as reply:
             header = reply.read(44)
             if (not reply.chunked or len(header) != 44 or header[:4] != b"RIFF" or
