@@ -9,24 +9,36 @@ from cadence import with_cadence
 
 from worker_protocol import directory, reference, speech, worker, WorkerError
 
+if sys.platform == 'darwin':
+    import breeze_mlx
+else:
+    breeze_mlx = None
+
+SEED, GUIDANCE, MAX_TOKENS = 42, 4., 750
 runtime = tokenizer = model = codec = refs = None
 failed_memory = False
 
 
-def generate(text, instruction, ref):
-    import numpy as np
+def _chunks(request):
+    if breeze_mlx:
+        return breeze_mlx.chunks(runtime, request, seed=SEED, guidance=GUIDANCE, max_tokens=MAX_TOKENS)
     from breeze_infer.runtime import set_all_seeds
     from breeze_infer.templates import prepare_inputs, get_template, select_template_name
+    set_all_seeds(SEED)
+    inputs = prepare_inputs(tokenizer, codec, model, [request], get_template(select_template_name(request)),
+                            guidance_scale=GUIDANCE, guidance_scale_ref=None, guidance_scale_ins=None)
+    return runtime.iter_audio_chunks(inputs, request_id=request['id'], seed=SEED)
+
+
+def generate(text, instruction, ref):
+    import numpy as np
     request = {'id':str(uuid.uuid4()), 'text':text, 'speaker':'S0',
                'instruction':'保持参考音色和普通话发音。'+with_cadence(text,instruction),
                'ref_audio_path':str(ref[0]), 'ref_text':ref[1]}
-    set_all_seeds(42)
     started = time.perf_counter()
-    inputs = prepare_inputs(tokenizer, codec, model, [request], get_template(select_template_name(request)),
-                            guidance_scale=4., guidance_scale_ref=None, guidance_scale_ins=None)
     first = None
     samples = 0
-    with contextlib.closing(runtime.iter_audio_chunks(inputs, request_id=request['id'], seed=42)) as chunks:
+    with contextlib.closing(_chunks(request)) as chunks:
         for chunk in chunks:
             audio = np.asarray(chunk.audio).reshape(-1)
             if not np.isfinite(audio).all():
@@ -68,17 +80,26 @@ def _prime_ops(torch, device):
 
 
 def load(request):
-    global runtime, tokenizer, model, codec, refs
+    global runtime
     engine = directory(request, 'root')
     assets = directory(request, 'assetRoot')
     cache = directory(request, 'cacheRoot')
+    started = time.perf_counter()
+    if breeze_mlx:
+        runtime = breeze_mlx.load(assets / 'checkpoints')
+    else:
+        _load_cuda(engine, assets, cache)
+    return {'type':'result', 'state':'ready', 'load_seconds':time.perf_counter()-started}
+
+
+def _load_cuda(engine, assets, cache):
+    global runtime, tokenizer, model, codec, refs
     sys.path.insert(0, str(engine))
 
     from b0_start import configure, install_bytecode, prefetch, configure_eager_mark
     from concurrent.futures import ThreadPoolExecutor
     import b0_reference
 
-    started = time.perf_counter()
     configure(cache)
     # Process-local cap. Leave module loading policy and precision unchanged.
     cores = os.cpu_count() or 1
@@ -124,16 +145,15 @@ def load(request):
     from qwen_tts import Qwen3TTSTokenizer
     codec = Qwen3TTSTokenizer.from_pretrained(str(ck / 'audio_tokenizer'), device_map=device)
     update_generation_config_for_breeze(model)
-    config = FastStreamingConfig(max_new_tokens=750, max_seq_len=2048, fast_all=None, fast_backbone_decode=True)
+    config = FastStreamingConfig(max_new_tokens=MAX_TOKENS, max_seq_len=2048, fast_all=None, fast_backbone_decode=True)
     runtime = FastBreezeStreamingRuntime(model, codec, config, tokenizer=tokenizer)
-    runtime._ensure_graphs(2, 4.)
+    runtime._ensure_graphs(2, GUIDANCE)
     depth = runtime._depth_decoder_graph
     depth.bucket_sizes = [2]
     depth.capture(num_warmup=3)
     depth.no_graph = False
     configure_eager_mark(runtime)
     refs = b0_reference.install(sys.modules[__name__], assets.name)
-    return {'type':'result', 'state':'ready', 'load_seconds':time.perf_counter()-started}
 
 
 def handle(request):
